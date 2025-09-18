@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoSwap - Troca Sustentável de Roupas e Acessórios</title>
+    <style>
+        :root {
+            --primary: #2E8B57;
+            --secondary: #8FBC8F;
+            --accent: #FFD700;
+            --light: #F5F5F5;
+            --dark: #333;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: var(--dark);
+        }
+        
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 0.5rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav li {
+            margin-left: 1.5rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: var(--accent);
+        }
+        
+        .user-actions {
+            display: flex;
+            align-items: center;
+        }
+        
+        .eco-coins {
+            background-color: var(--secondary);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            margin-right: 1rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+        
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background-color: var(--accent);
+            color: var(--dark);
+        }
+        
+        .btn-primary:hover {
+            background-color: #e6c300;
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid white;
+            color: white;
+        }
+        
+        .btn-outline:hover {
+            background-color: white;
+            color: var(--primary);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%232E8B57"/><path d="M0 0L100 100" stroke="%238FBC8F" stroke-width="2"/><path d="M100 0L0 100" stroke="%238FBC8F" stroke-width="2"/></svg>');
+            background-size: cover;
+            color: white;
+            padding: 4rem 1rem;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+        
+        .impact-stats {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .stat-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            color: var(--dark);
+            font-size: 0.9rem;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin: 2rem 0;
+            color: var(--primary);
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        
+        .product-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .product-image {
+            height: 200px;
+            background-color: #eee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+        }
+        
+        .product-info {
+            padding: 1rem;
+        }
+        
+        .product-title {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .product-details {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+        
+        .product-price {
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        .product-actions {
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .filters {
+            background-color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .filter-group {
+            margin-bottom: 1rem;
+        }
+        
+        .filter-group h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+        
+        .filter-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        
+        .filter-btn {
+            background-color: var(--light);
+            border: none;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .filter-btn.active {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            max-width: 500px;
+            width: 100%;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 2rem 1rem;
+            margin-top: 3rem;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-section a {
+            color: #ddd;
+            text-decoration: none;
+        }
+        
+        .footer-section a:hover {
+            color: white;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid #555;
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+            }
+            
+            .user-actions {
+                margin-top: 1rem;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <i>♻️</i> EcoSwap
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Início</a></li>
+                    <li><a href="#products">Itens</a></li>
+                    <li><a href="#how-it-works">Como Funciona</a></li>
+                    <li><a href="#impact">Impacto</a></li>
+                </ul>
+            </nav>
+            <div class="user-actions">
+                <div class="eco-coins">
+                    <i>🪙</i> <span id="user-coins">150</span> EcoMoedas
+                </div>
+                <button class="btn btn-outline" id="login-btn">Entrar</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <h1>Troque, Economize e Preserve o Planeta</h1>
+        <p>Participe da economia circular trocando roupas, sapatos e acessórios. Ganhe descontos progressivos e acompanhe seu impacto ambiental positivo.</p>
+        <button class="btn btn-primary" id="start-trading">Começar a Trocar</button>
+    </section>
+
+    <div class="impact-stats">
+        <div class="stat-card">
+            <div class="stat-value" id="total-users">2.547</div>
+            <div class="stat-label">Usuários Ativos</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value" id="total-items">8.921</div>
+            <div class="stat-label">Itens para Troca</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value" id="co2-saved">12.8t</div>
+            <div class="stat-label">CO2 Evitado</div>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2 class="section-title">Itens Disponíveis para Troca</h2>
+        
+        <div class="filters">
+            <div class="filter-group">
+                <h3>Categorias</h3>
+                <div class="filter-options">
+                    <button class="filter-btn active" data-filter="all">Todos</button>
+                    <button class="filter-btn" data-filter="clothing">Roupas</button>
+                    <button class="filter-btn" data-filter="shoes">Calçados</button>
+                    <button class="filter-btn" data-filter="accessories">Acessórios</button>
+                </div>
+            </div>
+            <div class="filter-group">
+                <h3>Tamanho</h3>
+                <div class="filter-options">
+                    <button class="filter-btn" data-size="P">P</button>
+                    <button class="filter-btn" data-size="M">M</button>
+                    <button class="filter-btn" data-size="G">G</button>
+                    <button class="filter-btn" data-size="GG">GG</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="products-grid" id="products-container">
+            <!-- Itens serão carregados via JavaScript -->
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>EcoSwap</h3>
+                <p>Promovendo a moda sustentável através da economia circular e redução de desperdício têxtil.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Links Rápidos</h3>
+                <ul>
+                    <li><a href="#home">Início</a></li>
+                    <li><a href="#products">Itens</a></li>
+                    <li><a href="#how-it-works">Como Funciona</a></li>
+                    <li><a href="#impact">Impacto</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contato</h3>
+                <ul>
+                    <li>Email: contato@ecoswap.com</li>
+                    <li>Telefone: (11) 99999-9999</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 EcoSwap - Todos os direitos reservados</p>
+        </div>
+    </footer>
+
+    <!-- Modal de Login -->
+    <div class="modal" id="login-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Entrar na EcoSwap</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Senha</label>
+                    <input type="password" id="password" class="form-control" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Entrar</button>
+            </form>
+            <p style="text-align: center; margin-top: 1rem;">
+                Não tem uma conta? <a href="#" id="register-link">Cadastre-se</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Modal de Registro -->
+    <div class="modal" id="register-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Criar Conta</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="register-form">
+                <div class="form-group">
+                    <label for="name">Nome Completo</label>
+                    <input type="text" id="name" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="new-email">Email</label>
+                    <input type="email" id="new-email" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="new-password">Senha</label>
+                    <input type="password" id="new-password" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="confirm-password">Confirmar Senha</label>
+                    <input type="password" id="confirm-password" class="form-control" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Criar Conta</button>
+            </form>
+            <p style="text-align: center; margin-top: 1rem;">
+                Já tem uma conta? <a href="#" id="login-link">Entrar</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Dados de exemplo (em um sistema real, viriam de um backend)
+        const products = [
+            { id: 1, title: "Blusa de Moletom", category: "clothing", size: "M", price: 45, image: "🦺", co2: 3.2 },
+            { id: 2, title: "Tênis Esportivo", category: "shoes", size: "40", price: 80, image: "👟", co2: 5.1 },
+            { id: 3, title: "Bolsa de Couro", category: "accessories", size: "Único", price: 60, image: "👜", co2: 4.5 },
+            { id: 4, title: "Calça Jeans", category: "clothing", size: "38", price: 55, image: "👖", co2: 7.8 },
+            { id: 5, title: "Sandália", category: "shoes", size: "36", price: 35, image: "👡", co2: 2.3 },
+            { id: 6, title: "Óculos de Sol", category: "accessories", size: "Único", price: 30, image: "🕶️", co2: 1.5 },
+            { id: 7, title: "Camiseta Básica", category: "clothing", size: "G", price: 25, image: "👕", co2: 2.1 },
+            { id: 8, title: "Sapatênis", category: "shoes", size: "42", price: 65, image: "👞", co2: 4.2 }
+        ];
+
+        // Elementos DOM
+        const productsContainer = document.getElementById('products-container');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const loginBtn = document.getElementById('login-btn');
+        const loginModal = document.getElementById('login-modal');
+        const registerModal = document.getElementById('register-modal');
+        const closeModalButtons = document.querySelectorAll('.close-modal');
+        const registerLink = document.getElementById('register-link');
+        const loginLink = document.getElementById('login-link');
+        const startTradingBtn = document.getElementById('start-trading');
+
+        // Carregar produtos
+        function loadProducts(productsToLoad) {
+            productsContainer.innerHTML = '';
+            
+            productsToLoad.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                productCard.innerHTML = `
+                    <div class="product-image">${product.image}</div>
+                    <div class="product-info">
+                        <div class="product-title">${product.title}</div>
+                        <div class="product-details">
+                            <span>Tamanho: ${product.size}</span>
+                            <span class="product-price">${product.price} EcoMoedas</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn btn-outline" style="color: var(--dark); border-color: var(--dark);">Detalhes</button>
+                            <button class="btn btn-primary" data-id="${product.id}">Trocar</button>
+                        </div>
+                        <div style="margin-top: 10px; font-size: 0.8rem; color: var(--success);">
+                            ♻️ Evita ${product.co2}kg de CO2
+                        </div>
+                    </div>
+                `;
+                productsContainer.appendChild(productCard);
+            });
+        }
+
+        // Filtros de produtos
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const filter = button.dataset.filter;
+                const size = button.dataset.size;
+                
+                // Remover classe active de todos os botões do mesmo grupo
+                const buttonGroup = button.parentElement;
+                const buttonsInGroup = buttonGroup.querySelectorAll('.filter-btn');
+                buttonsInGroup.forEach(btn => btn.classList.remove('active'));
+                
+                // Adicionar classe active ao botão clicado
+                button.classList.add('active');
+                
+                let filteredProducts = products;
+                
+                // Aplicar filtro de categoria
+                if (filter && filter !== 'all') {
+                    filteredProducts = filteredProducts.filter(product => product.category === filter);
+                }
+                
+                // Aplicar filtro de tamanho
+                if (size) {
+                    filteredProducts = filteredProducts.filter(product => product.size === size);
+                }
+                
+                loadProducts(filteredProducts);
+            });
+        });
+
+        // Modal functions
+        function openModal(modal) {
+            modal.style.display = 'flex';
+        }
+
+        function closeModal(modal) {
+            modal.style.display = 'none';
+        }
+
+        // Event Listeners
+        loginBtn.addEventListener('click', () => openModal(loginModal));
+        startTradingBtn.addEventListener('click', () => openModal(loginModal));
+        
+        closeModalButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const modal = button.closest('.modal');
+                closeModal(modal);
+            });
+        });
+        
+        registerLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            closeModal(loginModal);
+            openModal(registerModal);
+        });
+        
+        loginLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            closeModal(registerModal);
+            openModal(loginModal);
+        });
+        
+        // Fechar modal ao clicar fora dele
+        window.addEventListener('click', (e) => {
+            if (e.target.classList.contains('modal')) {
+                closeModal(e.target);
+            }
+        });
+        
+        // Form submissions
+        document.getElementById('login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Login realizado com sucesso!');
+            closeModal(loginModal);
+            loginBtn.textContent = 'Minha Conta';
+        });
+        
+        document.getElementById('register-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const password = document.getElementById('new-password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+            
+            if (password !== confirmPassword) {
+                alert('As senhas não coincidem!');
+                return;
+            }
+            
+            alert('Conta criada com sucesso!');
+            closeModal(registerModal);
+            loginBtn.textContent = 'Minha Conta';
+        });
+
+        // Inicializar a página
+        loadProducts(products);
+    </script>
+</body>
+</html>
